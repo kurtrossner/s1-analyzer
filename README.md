@@ -108,3 +108,7 @@ test runs when network is available and skips cleanly when not.
 - Peer multiples are trailing/current (yfinance), so comps-based ranges on
   older filings are anachronistic; the method string states this.
 - One S-1 per run; no batch mode yet.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
