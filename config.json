@@ -1,33 +1,12 @@
 {
-  "schema_version": 1,
-  "_purpose_note": "Config for the S-1 Analyzer (Equity Intelligence Engine, Mode A). Ingest a pre-IPO S-1 -> 1-page brief (valuation range, key risks, red flags, comps). Keyless-first: EDGAR + yfinance need no API key.",
-
-  "sec_identity_env": "SEC_IDENTITY",
-  "_sec_identity_note": "SEC requires a User-Agent identity on every request. Read from .env (SEC_IDENTITY). filings.py calls set_identity() with it before any fetch.",
-
-  "comps_universe": ["MSFT", "GOOGL", "META", "AMZN", "NVDA"],
-  "_comps_note": "Default peer set for a valuation snapshot when no explicit comps are passed. Override per-run. Multiples pulled from yfinance (trailing).",
-
-  "red_flag_terms": [
-    "going concern",
-    "net losses",
-    "accumulated deficit",
-    "dual-class",
-    "dual class",
-    "related party",
-    "material weakness",
-    "restatement",
-    "concentration of revenue",
-    "customer concentration"
-  ],
-  "_red_flag_note": "Foundation uses a deterministic keyword scan over raw section text so every red flag carries a source pointer (accession + section). This is a STUB: the LLM synthesis pass replaces/augments it in the next phase. Never emit a finding without a source.",
-
-  "output_format": "markdown",
-  "_output_note": "markdown = free, keyless one-pager.",
-
-  "llm_synthesis": true,
-  "_llm_note": "Enabled 2026-07-12: stop-line met (live EDGAR provenance pass + analyzer.load_llm_findings emits a SourceRef per claim, verbatim quote-anchored). The gate in run.py brief rejects any sourceless claim.",
-
-  "model": "session",
-  "_model_note": "'session' = the analyst is an interactive LLM session driving the CLI (no API key needed). Any capable model works."
+  "schema_version": 2,
+  "red_flag_patterns": [
+    {"label": "Going concern doubt", "pattern": "going concern", "unless": "\\b(not|no|nor|without)\\b[^.]{0,80}(substantial )?doubt"},
+    {"label": "History of losses", "pattern": "history of (net |operating )?losses|incurred (significant |substantial )?net losses"},
+    {"label": "Material weakness", "pattern": "material weakness(es)? in (our|its|the)", "unless": "\\b(could|may|might|cannot conclude|if we|not identif)"},
+    {"label": "Financial restatement", "pattern": "restate(d|ment)( of)? (our|its|the|previously)[^.]{0,40}(financial|consolidated)", "unless": "\\b(could|may|might|amend(ed)? and restate)"},
+    {"label": "Dual-class control", "pattern": "dual.class|\\b(ten|10|15|20) votes per share"},
+    {"label": "Customer concentration", "pattern": "customer concentration|(limited|small) number of (our )?customers|one customer accounted"},
+    {"label": "Auditor change or disagreement", "pattern": "(dismissed|resignation of) [^.]{0,60}(independent registered|auditor|accounting firm)"}
+  ]
 }

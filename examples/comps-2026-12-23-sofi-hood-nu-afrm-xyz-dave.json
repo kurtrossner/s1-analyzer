@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source": "yfinance (trailing)",
+  "as_of": "2026-12-23T23:44:41-05:00",
+  "peers": {
+    "SOFI": {
+      "trailing_pe": "24.190908",
+      "price_to_sales": "3.684656",
+      "ev_to_revenue": "3.927",
+      "revenue_growth": "0.439",
+      "name": "SoFi Technologies, Inc."
+    },
+    "HOOD": {
+      "trailing_pe": "34.752293",
+      "price_to_sales": "13.424089",
+      "ev_to_revenue": "12.991",
+      "revenue_growth": "0.118",
+      "name": "Robinhood Markets, Inc."
+    },
+    "NU": {
+      "trailing_pe": "16.345678",
+      "price_to_sales": "7.0376153",
+      "ev_to_revenue": "6.014",
+      "revenue_growth": "0.344",
+      "name": "Nu Holdings Ltd."
+    },
+    "AFRM": {
+      "trailing_pe": "11.956672",
+      "price_to_sales": "5.0955925",
+      "ev_to_revenue": "6.901",
+      "revenue_growth": "0.352",
+      "name": "Affirm Holdings, Inc."
+    },
+    "XYZ": {
+      "trailing_pe": "97.210526",
+      "price_to_sales": "1.7414582",
+      "ev_to_revenue": "1.712",
+      "revenue_growth": "0.099",
+      "name": "Block, Inc."
+    },
+    "DAVE": {
+      "trailing_pe": "17.242336",
+      "price_to_sales": "4.3756704",
+      "ev_to_revenue": "4.281",
+      "revenue_growth": "0.312",
+      "name": "Dave Inc."
+    }
+  }
+}
