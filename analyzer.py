@@ -31,6 +31,8 @@ import numcheck as nc
 HERE = Path(__file__).resolve().parent
 SCHEMA_VERSION = 3  # v3: multi-quote evidence, derived numbers, computed valuation
 MIN_QUOTE_ANCHOR = 20  # chars; a quote must be a real anchor, not a stopword
+MAX_QUOTE = 300        # chars; a quote the brief can print whole
+MAX_QUOTES = 6         # per claim
 MAX_FINDINGS = 15      # a brief, not a book
 
 
@@ -178,10 +180,18 @@ def _norm(s: str) -> str:
     return " ".join(re.sub(r"\.{3,}", " ", s.translate(_TYPOGRAPHY)).split())
 
 
+_MID_FIGURE = re.compile(r"\s?\)|-[a-z]|[\s-]?(?:%|percent|thousand|million|billion|trillion|[KMBT]\b)")
+
+
 def _find_whole(needle: str, hay: str) -> int:
-    """Position of needle in hay, not starting or ending inside a word or number."""
+    """Position of needle in hay, not starting or ending inside a word or figure.
+    "$54.2 million" cut at "$54.2" or "(25,341)" cut at "(25,341" reads differently."""
     pos = hay.find(needle)
     while pos != -1:
+        if (needle[-1].isdigit() and _MID_FIGURE.match(hay, pos + len(needle))
+                or needle[0].isdigit() and re.search(r"[$€£(]\s?$", hay[max(0, pos - 2):pos])):
+            pos = hay.find(needle, pos + 1)
+            continue
         before, after = hay[pos - 1:pos], hay[pos + len(needle):pos + len(needle) + 2]
         cut_left = needle[0].isalnum() and (before.isalnum() or before in (",", ".")
                                             and hay[pos - 2:pos - 1].isdigit()
@@ -225,14 +235,20 @@ class _Gate:
             self.problems.append(f"{where}: quote anchor too short "
                                  f"({len(q)} < {MIN_QUOTE_ANCHOR} chars): {quote!r}")
             return None
+        if len(q) > MAX_QUOTE:
+            self.problems.append(f"{where}: quote is {len(q)} chars, the limit is {MAX_QUOTE}. "
+                                 f"Trim it or split it")
+            return None
         pos = _find_whole(q, self.normed[section])
         if pos < 0:
-            self.problems.append(f"{where}: quote not found verbatim in {section!r}: {quote[:80]!r}")
+            cut = " (it cuts a word or figure short)" if q in self.normed[section] else ""
+            self.problems.append(f"{where}: quote not found verbatim in {section!r}{cut}: {quote[:80]!r}")
             return None
-        declared = nc.declared_scale(self.normed[section][:pos + len(q)])
+        end = pos + len(q)
+        declared = nc.declared_scale(self.normed[section][:end])
         src = SourceRef(self.filing.ref.accession, section, " ".join(quote.split()),
                         self.filing.section_url(section))
-        return src, nc.figures(q, declared, words=True)
+        return src, nc.figures(q, declared, evidence=True, after=self.normed[section][end:end + 20])
 
     def finding(self, where: str, rf: object) -> tuple[Finding, int] | None:
         if not isinstance(rf, dict):
@@ -254,6 +270,13 @@ class _Gate:
         if not isinstance(raw, list):
             self.problems.append(f"{where}: evidence must be a list")
             return None
+        if len(raw) > MAX_QUOTES:
+            self.problems.append(f"{where}: {len(raw)} quotes, the limit is {MAX_QUOTES}")
+            return None
+        rows = rf.get("derived") or []
+        if not isinstance(rows, list) or not all(isinstance(d, dict) for d in rows):
+            self.problems.append(f"{where}: derived must be a list of value and expr objects")
+            return None
         sources, pool = [], []
         for j, item in enumerate(raw):
             got = self.anchor(f"{where}.evidence[{j}]", item)
@@ -264,7 +287,7 @@ class _Gate:
             return None  # already reported; number checks would only add noise
 
         derived, derived_figs = [], []
-        for d in rf.get("derived") or []:
+        for d in rows:
             value, expr = str(d.get("value", "")), str(d.get("expr", ""))
             problem = nc.check_derived(value, expr, pool)
             if problem:
@@ -294,8 +317,17 @@ class _Gate:
         method = " ".join(str(val.get("method") or "").split())
         if not method:
             say("valuation: needs a one-line method")
+        if nc.claim_figures(re.sub(r"\b\d+(st|nd|rd|th)\b", " ", method))[0]:
+            say("valuation.method: describe the method without figures. The code prints the range")
+        given, refs_in = val.get("inputs") or {}, val.get("references") or {}
+        if not isinstance(given, dict) or not isinstance(refs_in, dict):
+            say("valuation: inputs must be an object, and so must references")
+            return None
+        for name in refs_in:
+            if not re.fullmatch(r"[a-z_]+", str(name)):
+                say(f"valuation.references.{name}: need a lower_snake_case name with no digits")
         inputs: list[ValuationInput] = []
-        for name, spec in (val.get("inputs") or {}).items():
+        for name, spec in given.items():
             where = f"valuation.inputs.{name}"
             if not re.fullmatch(r"[a-z_][a-z0-9_]*", name) or not isinstance(spec, dict):
                 say(f"{where}: need a lower_snake_case name and an object")
@@ -322,7 +354,9 @@ class _Gate:
                     # Use the filing's own digits, not the analyst's rounding of them.
                     exact = nc.match(figs[0], got[1])
                     typed = figs[0].value * (figs[0].scale or 1)
-                    if exact is None or abs(exact - typed) > exact * Decimal("0.005"):
+                    if re.match(r"\s*[$€£]?\s?[-(]", str(spec["value"])):
+                        typed = -typed  # a loss, typed as one
+                    if exact is None or abs(exact - typed) > abs(exact) * Decimal("0.005"):
                         say(f"{where}: value {spec['value']!r} is not in its quote"
                             + (f" (the filing says {exact:,.2f})" if exact else ""))
                     else:
@@ -339,19 +373,27 @@ class _Gate:
             except nc.ExprError as e:
                 say(f"valuation.{label}: {e}")
                 return None
-            typed = [str(x) for x in literals if x not in nc._CONSTANTS]
-            if typed:
-                say(f"valuation.{label}: {', '.join(typed)} typed into the formula. "
+            if literals:
+                say(f"valuation.{label}: {', '.join(map(str, literals))} typed into the formula. "
                     f"Every number must be a named input")
-            used.update(n for n in names if re.search(rf"\b{n}\b", str(expr)))
+            here = [n for n in names if re.search(rf"\b{n}\b", str(expr))]
+            for n in here:
+                if not nc.depends_on(str(expr), n, names):
+                    say(f"valuation.{label}: {n} has no effect on the result")
+            used.update(here)
             return v
 
         if len(self.problems) == bad:
             low, high = compute("low", val.get("low")), compute("high", val.get("high"))
-            refs = {str(k): compute(f"references.{k}", e)
-                    for k, e in (val.get("references") or {}).items()}
+            refs = {str(k): compute(f"references.{k}", e) for k, e in refs_in.items()}
+            quoted = [i.name for i in inputs if i.source]
+            for label, v in (("low", low), ("high", high)):
+                if v is not None and not any(nc.depends_on(str(val[label]), n, names) for n in quoted):
+                    say(f"valuation.{label}: does not depend on any number from the filing")
             if low is not None and high is not None and not 0 < low <= high:
                 say(f"valuation: need 0 < low <= high, got {low:.0f} and {high:.0f}")
+            elif high is not None and high < 1_000_000:
+                say("valuation: the range has to be a company total, not a per-share value")
             unused = set(names) - used
             if unused:
                 say(f"valuation: inputs never used in a formula: {sorted(unused)}")
@@ -360,11 +402,12 @@ class _Gate:
         # An EV multiple gives enterprise value unless the formula bridges to equity.
         on_ev = any(s.get("comps", {}).get("metric") == "ev_to_revenue"
                     for s in val["inputs"].values())
-        bridged = any(w in n for n in names for w in ("cash", "debt"))
+        bridged = any(w in i.source.quote.lower() for i in inputs if i.source
+                      for w in ("cash", "debt"))
         basis = "enterprise value" if on_ev and not bridged else "equity value"
         return Valuation(low, (low + high) / 2, high, method,
                          {"low": str(val["low"]), "high": str(val["high"]),
-                          **{k: str(e) for k, e in (val.get("references") or {}).items()}},
+                          **{k: str(e) for k, e in refs_in.items()}},
                          inputs, refs, self._cautions(val, comps, low, high), basis)
 
     def _cautions(self, val: dict, comps: dict | None, low: Decimal, high: Decimal) -> list[str]:
@@ -391,6 +434,9 @@ def load_llm_findings(filing: flg.S1Filing, payload: dict | str,
                       comps: dict | None = None) -> S1Findings:
     """Validate an analyst payload against the filing. Raises LLMFindingsError.
 
+    Quoted numbers in a derived expr are used in full units, so write them as the
+    filing prints them. A valuation formula may contain input names only.
+
     Payload shape:
       {"findings": [
          {"kind": "red_flag|risk|strength", "severity": "high|medium|low",
@@ -412,6 +458,11 @@ def load_llm_findings(filing: flg.S1Filing, payload: dict | str,
     if not isinstance(payload, dict):
         raise LLMFindingsError(["payload must be an object with a findings list"])
     gate = _Gate(filing)
+    if comps is not None:
+        try:
+            md.check_comps(comps)
+        except ValueError as e:
+            raise LLMFindingsError([str(e)]) from None
     raw = payload.get("findings")
     if not isinstance(raw, list) or not raw:
         gate.problems.append("payload has no findings")

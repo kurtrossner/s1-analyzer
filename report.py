@@ -36,8 +36,6 @@ def money(v: Decimal) -> str:
 def _cite(s: SourceRef) -> str:
     quote = s.quote.replace("|", " ").replace("*", "")
     quote = " ".join(re.sub(r"\.{3,}", " ", quote).split())
-    if len(quote) > 260:
-        quote = quote[:260].rsplit(" ", 1)[0] + " ..."
     tag = f"[{s.section}]({s.url})" if s.url else s.section
     return f"\"{quote}\" ({tag})"
 
@@ -95,7 +93,8 @@ def render(f: S1Findings, as_of: str | None = None) -> str:
     if numbered or v:
         a("## Evidence")
         a("")
-        a("Word-for-word quotes from the filing. Each link opens the filing at that section.")
+        a("Word-for-word quotes from the filing. Each link opens the filing at that section. "
+          "Computed lines use each number in the unit its table states, such as millions.")
         a("")
     for n, item in enumerate(numbered, 1):
         a(f"**[{n}]**")
@@ -110,7 +109,8 @@ def render(f: S1Findings, as_of: str | None = None) -> str:
         a("| Input | Value | From |")
         a("|---|---|---|")
         for i in v.inputs:
-            shown = f"{i.value:,.2f}" if i.value < 1000 else f"{i.value:,.0f}"
+            shown = (f"{i.value:,.0f}" if abs(i.value) >= 1000 else f"{i.value:,.2f}" if i.source
+                     else f"{i.value:,.3f}")  # a multiple, precise enough to redo the math
             a(f"| {i.name} | {shown} | {_cite(i.source) if i.source else i.origin} |")
         a("")
         for k, e in v.formulas.items():
@@ -135,8 +135,9 @@ def render(f: S1Findings, as_of: str | None = None) -> str:
         a(f"- {quotes} quotes matched word for word against the filing.")
         a(f"- {f.numbers_checked} numbers in the claims matched to those quotes. "
           f"{derived} of them were recomputed from quoted numbers.")
-        a("- Not machine-checked: the interpretation, and numbers written as words. "
-          "Read the quote under each claim.")
+        a("- Not machine-checked: the interpretation, numbers written as words, whether a table "
+          "figure came from the right row or column, and whether another part of the filing "
+          "changes the picture. Read the quote under each claim.")
     a(f"- The analyst could read {f.coverage:.0%} of the filing's text, across "
       f"{len(f.sections_present)} sections.")
     return "\n".join(lines) + "\n"

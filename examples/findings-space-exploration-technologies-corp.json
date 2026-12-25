@@ -1,270 +1,368 @@
 {
-  "findings": [
+ "findings": [
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "The offering price values SpaceX at about $1.77T, or 94.5x its 2025 revenue. The price needs the AI and Starship plans to work, not just the business that exists today.",
+   "evidence": [
     {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "The offering price values SpaceX at about $1.77T, or 94.5x its 2025 revenue. The price needs the AI and Starship plans to work, not just the business that exists today.",
-      "evidence": [
-        {
-          "section": "dilution",
-          "quote": "New investors in this offering .... | 555,555,555 | 4.2% | 74,999,999,925 | 48.0% | $135.00"
-        },
-        {
-          "section": "dilution",
-          "quote": "Total ........................................... | 13,075,865,175 | 100.0%"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Revenue | $4,694 | $4,067 | $18,674 | $14,015 | $10,387"
-        }
-      ],
-      "derived": [
-        {
-          "value": "$1.77T",
-          "expr": "13075865175 * 135"
-        },
-        {
-          "value": "94.5x",
-          "expr": "13075865175 * 135 / (18674 * 1000000)"
-        }
-      ]
+     "section": "dilution",
+     "quote": "New investors in this offering .... | 555,555,555 | 4.2% | 74,999,999,925 | 48.0% | $135.00"
     },
     {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "Public holders get almost no say. Musk will hold 82.4% of the votes, and Class B holders elect a majority of the board.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "Mr. Musk will hold approximately 82.4% of the voting power of our common stock"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "the holders of our Class B common stock will have the right to elect a majority of our board"
-        }
-      ]
+     "section": "dilution",
+     "quote": "Total ........................................... | 13,075,865,175 | 100.0%"
     },
     {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "Shareholders give up most legal leverage. The bylaws bar class actions, and a derivative suit needs 3% of the shares, about $53B at the offering price.",
-      "evidence": [
-        {
-          "section": "risk_factors",
-          "quote": "shall prohibit shareholders from bringing such an Internal Dispute or Other Dispute as a class action, mass action, or other form of collective action"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "3% of our outstanding shares has a total dollar value of approximately $53 billion"
-        }
-      ]
-    },
-    {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "The business swung to an operating loss right before listing, $1.94B in Q1 2026 against a $27M profit a year earlier. The full net loss of $4.28B also includes $1.88B of other expense, mainly debt payoff costs and paper losses on digital assets.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Income (loss) from operations ............................ | (1,943) | 27 | (1,970) | NM"
-        },
-        {
-          "section": "mdna",
-          "quote": "Net loss ................................................................ | $(4,276) | $(528) | $(3,748) | 709.8%"
-        },
-        {
-          "section": "mdna",
-          "quote": "Other expense, net ............................................... | (1,876) | (211) | (1,665) | 789.1%"
-        },
-        {
-          "section": "mdna",
-          "quote": "This increase was primarily due to the loss on extinguishment of debt and unrealized loss on digital assets"
-        }
-      ]
-    },
-    {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "The AI segment lost $2.47B in Q1 2026 on $818M of revenue. That is more than twice what Starlink's segment earned in the quarter ($1.19B).",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "Segment loss from operations (in millions) .......................................... | $(2,469) | $(936) | $(6,355) | $(1,561) | $(3,973)"
-        },
-        {
-          "section": "mdna",
-          "quote": "Revenue ............................................................. | $818 | $727 | $91 | 12.5%"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Segment income from operations (in millions) .......................................... | $1,188 | $1,033 | $4,423 | $2,006 | $469"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "high",
-      "text": "A $20B bridge loan matures in September 2027 and makes up 69% of long-term debt. The stated use of proceeds is growth, not paying it down.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "The SpaceX Bridge Loan matures on September 2, 2027, with two three-month extensions"
-        },
-        {
-          "section": "capitalization",
-          "quote": "SpaceX Bridge Loan (3) ............................................................ | 20,000 | 20,000 | 20,000"
-        },
-        {
-          "section": "capitalization",
-          "quote": "Total long-term debt ............................................................ | $29,111 | $29,111 | $29,111"
-        },
-        {
-          "section": "use_of_proceeds",
-          "quote": "We intend to use the net proceeds from this offering to fund our growth strategy, including the expansion of our AI compute infrastructure"
-        }
-      ],
-      "derived": [
-        {
-          "value": "69%",
-          "expr": "20000 / 29111 * 100"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "high",
-      "text": "The new Anthropic compute deal is large but easy to leave. It pays $1.25B a month, or $15B a year at the full rate, and either side can end it on 90 days' notice after the first three months.",
-      "evidence": [
-        {
-          "section": "business",
-          "quote": "the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee"
-        },
-        {
-          "section": "business",
-          "quote": "After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice"
-        }
-      ],
-      "derived": [
-        {
-          "value": "$15B",
-          "expr": "1.25 * 12"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "Cash is going out far faster than it comes in. Q1 2026 used $16.7B in investing against $1.05B of operating cash flow, and cash fell from $24.7B to $15.9B.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "Net cash provided by operating activities .......................................... | $1,047 | $727 | $6,785 | $5,776 | $4,520"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Net cash used in investing activities .. | $(16,724) | $(4,170) | $(19,575) | $(10,796) | $(4,867)"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Cash and cash equivalents .............................................................. | $15,852 | $24,747 | $11,385"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "Each new Starlink customer is worth less. Revenue per user fell from $99 a month in 2023 to $66 in Q1 2026 on international growth and cheaper plans, and SpaceX expects years more of decline.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "Starlink ARPU (dollars per month) (1) | $66 | $86 | $81 | $91 | $99"
-        },
-        {
-          "section": "mdna",
-          "quote": "These decreases were driven primarily by international expansion and the addition of lower priced service plans"
-        },
-        {
-          "section": "mdna",
-          "quote": "Subscriber ARPU to continue to decline over the next few years"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "Launch revenue is lumpy. Space segment revenue fell 28.4% in Q1 2026 on fewer customer launches, after growing 7.6% in 2025, and the segment lost $662M in the quarter.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Revenue ............................................................. | $619 | $865 | $(246) | (28.4)%"
-        },
-        {
-          "section": "mdna",
-          "quote": "The decrease in Launch Services revenue is due to a decrease in customer launches period over period"
-        },
-        {
-          "section": "mdna",
-          "quote": "Revenue ............................................................... | $4,086 | $3,796 | $290 | 7.6%"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Segment income (loss) from operations (in millions) ................... | $(662) | $(70) | $(657) | $21 | $(1)"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "high",
-      "text": "Starlink's segment is a real profit engine. It earned $4.42B of operating income in 2025, up from $469M in 2023, as subscribers grew from 2.3M to 8.9M.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "Segment income from operations (in millions) .......................................... | $1,188 | $1,033 | $4,423 | $2,006 | $469"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Starlink Subscribers (in millions) (1) ... | 10.3 | 5.0 | 8.9 | 4.4 | 2.3"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "high",
-      "text": "Growth is strong at this size. Revenue rose 33.2% in 2025 to $18.7B.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Revenue for the year ended December 31, 2025 increased by $4,659 million, or 33.2%"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Revenue | $4,694 | $4,067 | $18,674 | $14,015 | $10,387"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "medium",
-      "text": "The raise buys time, but less than it looks. It lifts cash to $90.3B, about 2.2 years of capital spending at the Q1 2026 pace.",
-      "evidence": [
-        {
-          "section": "capitalization",
-          "quote": "Cash and cash equivalents (1) ......................................................... | $15,852 | $15,852 | $90,305"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Space .................................................. | $1,052 | $759 | $3,832 | $2,032 | $1,497 Connectivity ....................................... | 1,332 | 814 | 4,178 | 3,498 | 2,455 AI ........................................................ | 7,723 | 2,567 | 12,727 | 5,633 | 463"
-        }
-      ],
-      "derived": [
-        {
-          "value": "2.2",
-          "expr": "90305 / ((1052 + 1332 + 7723) * 4)"
-        }
-      ]
+     "section": "prospectus_summary",
+     "quote": "Revenue | $4,694 | $4,067 | $18,674 | $14,015 | $10,387"
     }
-  ],
-  "valuation": {
-    "omitted": "No peer set fits a business that is part launch, part broadband and part AI compute."
+   ],
+   "derived": [
+    {
+     "value": "$1.77T",
+     "expr": "13075865175 * 135"
+    },
+    {
+     "value": "94.5x",
+     "expr": "13075865175 * 135 / 18674"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Public holders get almost no say. Musk will hold 82.4% of the votes, and Class B holders elect a majority of the board.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Mr. Musk will hold approximately 82.4% of the voting power of our common stock"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "the holders of our Class B common stock will have the right to elect a majority of our board"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Shareholders will find it hard to sue. The bylaws bar class actions as far as the law allows, though a court could refuse to enforce that. A derivative suit needs 3% of the shares, about $53B at the offering price.",
+   "evidence": [
+    {
+     "section": "risk_factors",
+     "quote": "to the fullest extent permitted by law, shall prohibit shareholders from bringing such an Internal Dispute or Other Dispute as a class action, mass action, or other form of collective action"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "waiver of the right to proceed on a class, mass, or collective basis, may be found by a court to be inapplicable or unenforceable"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "3% of our outstanding shares has a total dollar value of approximately $53 billion"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Operating losses are back and growing. SpaceX lost $2.59B from operations in 2025, after a $466M profit in 2024, and another $1.94B in Q1 2026 alone. The full Q1 net loss of $4.28B also includes $1.88B of other expense, mainly debt payoff costs and paper losses on digital assets.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Income (loss) from operations ........... | (1,943) | 27 | (2,589) | 466 | (3,505)"
+    },
+    {
+     "section": "mdna",
+     "quote": "Net loss ................................................................ | $(4,276) | $(528) | $(3,748) | 709.8%"
+    },
+    {
+     "section": "mdna",
+     "quote": "Other expense, net ............................................... | (1,876) | (211) | (1,665) | 789.1%"
+    },
+    {
+     "section": "mdna",
+     "quote": "This increase was primarily due to the loss on extinguishment of debt and unrealized loss on digital assets"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "The AI segment lost $2.47B in Q1 2026 on $818M of revenue. That is more than twice what Starlink's segment earned in the quarter ($1.19B).",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Segment loss from operations (in millions) .......................................... | $(2,469) | $(936) | $(6,355) | $(1,561) | $(3,973)"
+    },
+    {
+     "section": "mdna",
+     "quote": "Revenue ............................................................. | $818 | $727 | $91 | 12.5%"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Segment income from operations (in millions) .......................................... | $1,188 | $1,033 | $4,423 | $2,006 | $469"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "The use of proceeds section leaves out a $20B debt. SpaceX must repay its bridge loan with IPO money within six months, unless it refinances the loan first. That is 27% of the $74.4B it expects to raise.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "to apply an amount equal to the net proceeds of a qualified initial public offering, including this offering, to repay such amounts within six months following receipt of such proceeds"
+    },
+    {
+     "section": "mdna",
+     "quote": "We may seek to refinance the SpaceX Bridge Loan, including with the proceeds from notes offerings, bank borrowings, or other financial arrangements"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "SpaceX entered into a new bridge loan credit agreement (“SpaceX Bridge Loan”) for $20,000 million"
+    },
+    {
+     "section": "use_of_proceeds",
+     "quote": "We expect to receive approximately $74.4 billion of net proceeds from this offering"
+    },
+    {
+     "section": "use_of_proceeds",
+     "quote": "We intend to use the net proceeds from this offering to fund our growth strategy, including the expansion of our AI compute infrastructure"
+    }
+   ],
+   "derived": [
+    {
+     "value": "27%",
+     "expr": "20000 / 74.4 * 100"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "high",
+   "text": "The new Anthropic compute deal is large but easy to leave. It pays $1.25B a month, or $15B a year at the full rate, and either side can end it on 90 days' notice after the first three months.",
+   "evidence": [
+    {
+     "section": "business",
+     "quote": "the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee"
+    },
+    {
+     "section": "business",
+     "quote": "After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice"
+    }
+   ],
+   "derived": [
+    {
+     "value": "$15B",
+     "expr": "1.25 * 12"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "Spending far outruns cash from operations. Capital spending was $10.1B in Q1 2026 against $1.05B of operating cash flow. Cash plus short-term securities slipped from $24.7B to $23.7B, even with $7.1B of net financing.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Total Capital Expenditures ................. | $10,107 | $4,140 | $20,737 | $11,163 | $4,415"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Net cash provided by operating activities .......................................... | $1,047 | $727 | $6,785 | $5,776 | $4,520"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Net cash provided by financing activities .......................................... | $7,125 | $354 | $26,350 | $11,830 | $422"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Cash and cash equivalents .............................................................. | $15,852 | $24,747 | $11,385"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "Marketable securities ....................................................................................................................... | 7,823 | —"
+    }
+   ],
+   "derived": [
+    {
+     "value": "$23.7B",
+     "expr": "15852 + 7823"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "Revenue per Starlink subscriber keeps falling. It went from $99 a month in 2023 to $66 in Q1 2026 on international growth and cheaper plans. SpaceX expects a few more years of decline, which it says scale and better technology will offset.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Starlink ARPU (dollars per month) (1) | $66 | $86 | $81 | $91 | $99"
+    },
+    {
+     "section": "mdna",
+     "quote": "These decreases were driven primarily by international expansion and the addition of lower priced service plans"
+    },
+    {
+     "section": "mdna",
+     "quote": "We generally expect Starlink Subscriber ARPU to continue to decline over the next few years"
+    },
+    {
+     "section": "mdna",
+     "quote": "we expect these dynamics to be offset by increased scale and technological advancement in our launch, satellite, and user terminal operations"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "Space segment revenue is uneven. It fell 28.4% in Q1 2026 on fewer customer launches, after growing 7.6% in 2025 on NASA and Department of War contracts. The segment lost $662M in the quarter, up from $70M a year earlier, mainly on Starship spending.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Revenue ............................................................. | $619 | $865 | $(246) | (28.4)%"
+    },
+    {
+     "section": "mdna",
+     "quote": "The decrease in Launch Services revenue is due to a decrease in customer launches period over period"
+    },
+    {
+     "section": "mdna",
+     "quote": "Revenue ............................................................... | $4,086 | $3,796 | $290 | 7.6%"
+    },
+    {
+     "section": "mdna",
+     "quote": "The Launch and Development revenue increase was primarily driven by increased revenue for an extended contract with NASA for additional Cargo Resupply Services (CRS) missions to the International Space Station and increased revenue from a U.S. Department of War contract"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Segment income (loss) from operations (in millions) ................... | $(662) | $(70) | $(657) | $21 | $(1)"
+    },
+    {
+     "section": "mdna",
+     "quote": "primarily driven by an accelerated investment in development of the Starship vehicle as well as launch facilities to support future Starship launches, and a decrease in revenue from customer launches"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "high",
+   "text": "Starlink's segment is a real profit engine. It earned $4.42B of operating income in 2025, up from $469M in 2023, as subscribers grew from 2.3M to 8.9M.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "Segment income from operations (in millions) .......................................... | $1,188 | $1,033 | $4,423 | $2,006 | $469"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Starlink Subscribers (in millions) (1) ... | 10.3 | 5.0 | 8.9 | 4.4 | 2.3"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "medium",
+   "text": "Growth is strong at this size, but slowing. Revenue rose 33.2% in 2025 to $18.7B, then 15.4% in Q1 2026 from a year earlier.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Revenue for the year ended December 31, 2025 increased by $4,659 million, or 33.2%"
+    },
+    {
+     "section": "mdna",
+     "quote": "Revenue for the three months ended March 31, 2026 increased by $627 million, or 15.4%, compared to the three months ended March 31, 2025"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Revenue | $4,694 | $4,067 | $18,674 | $14,015 | $10,387"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "medium",
+   "text": "The raise buys time, but less than it looks. On March 31 balances, it lifts cash and short-term securities to $98.1B, or $78.1B after repaying the bridge loan. That covers about 1.9 years of capital spending at the Q1 2026 pace, before any cash from operations.",
+   "evidence": [
+    {
+     "section": "capitalization",
+     "quote": "Cash and cash equivalents (1) ......................................................... | $15,852 | $15,852 | $90,305"
+    },
+    {
+     "section": "mdna",
+     "quote": "short-term marketable securities of $7,823 million as of March 31, 2026"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Total Capital Expenditures ................. | $10,107 | $4,140 | $20,737 | $11,163 | $4,415"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "SpaceX entered into a new bridge loan credit agreement (“SpaceX Bridge Loan”) for $20,000 million"
+    }
+   ],
+   "derived": [
+    {
+     "value": "$98.1B",
+     "expr": "90305 + 7823"
+    },
+    {
+     "value": "$78.1B",
+     "expr": "90305 + 7823 - 20000"
+    },
+    {
+     "value": "1.9",
+     "expr": "(90305 + 7823 - 20000) / (10107 * 4)"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "About a fifth of revenue comes from Washington. US federal agencies were approximately one-fifth of 2025 revenue. One unnamed customer was 20.9%, down from 25.2% in 2023, and no other topped 10%. That's probably the same government, though the filing doesn't say so.",
+   "evidence": [
+    {
+     "section": "risk_factors",
+     "quote": "In 2025, approximately one-fifth of our revenue was attributable to agencies within the U.S. federal government"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "Customer A .................................................................................... | 20.9% | 24.2% | 25.2%"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "No other customers represented more than 10% of consolidated revenue during the years ended December 31, 2025, 2024 and 2023"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "SpaceX may buy the AI coding company Cursor for $60B in stock, which would dilute new holders. Ending the option costs $10B in cash once the IPO closes, made up of a $1.5B termination fee and $8.5B in deferred service fees.",
+   "evidence": [
+    {
+     "section": "business",
+     "quote": "would consist of shares of our Class A common stock based on an implied equity value of Cursor of $60.0 billion"
+    },
+    {
+     "section": "business",
+     "quote": "Cursor is entitled to a $1.5 billion termination fee under the option agreement and an $8.5 billion deferred services fee under the compute agreement"
+    },
+    {
+     "section": "business",
+     "quote": "These fees are payable in cash (or Class A common stock, if this offering has not been consummated at the time the fees become payable)"
+    }
+   ],
+   "derived": [
+    {
+     "value": "$10B",
+     "expr": "1.5 + 8.5"
+    }
+   ]
   }
+ ],
+ "valuation": {
+  "omitted": "No peer set fits a business that is part launch, part broadband and part AI compute."
+ }
 }

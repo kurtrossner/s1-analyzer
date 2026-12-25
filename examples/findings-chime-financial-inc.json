@@ -1,277 +1,360 @@
 {
-  "findings": [
+ "findings": [
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Transaction and risk losses tripled. They rose 203% to $109.1M in Q1 2025, and the new MyPay pay advance caused 74% of the increase.",
+   "evidence": [
     {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "Losses on member advances tripled. Transaction and risk losses rose 203% to $109.1M in Q1 2025, and the new MyPay pay advance caused 74% of the increase.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Transaction and risk losses | $36,038 | $109,145 | $73,107 | 203%"
-        },
-        {
-          "section": "mdna",
-          "quote": "increased $73.1 million, or 203%, year over year. The increase was driven by the full launch of MyPay, which contributed $54.2 million"
-        }
-      ],
-      "derived": [
-        {
-          "value": "74%",
-          "expr": "54.2 / 73.1 * 100"
-        }
-      ]
+     "section": "mdna",
+     "quote": "Transaction and risk losses | $36,038 | $109,145 | $73,107 | 203%"
     },
     {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "Those losses already hit margin. Transaction margin fell from 79% to 67% in a year, and Chime expects it to stay flat or fall further.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Transaction margin | 66% | 71% | 74% | 79% | 67%"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "we expect that transaction margin will remain flat or decrease further in the near term compared to the first quarter of 2025"
-        }
-      ]
-    },
-    {
-      "kind": "red_flag",
-      "severity": "high",
-      "text": "The core revenue rests on one rule. Payments revenue was 76% of 2024 revenue, and today's rates depend on partner banks staying under a $10 billion size limit.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Payments revenue | $1,021,158 | $1,276,601 | $255,443 | 25%"
-        },
-        {
-          "section": "mdna",
-          "quote": "Total revenue | $1,278,455 | $1,673,269 | $394,814 | 31%"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "exempt issuing banks that, together with their affiliates, have assets less than $10 billion from the limitations on the amount of debit card interchange fees"
-        }
-      ],
-      "derived": [
-        {
-          "value": "76%",
-          "expr": "1276601 / 1673269 * 100"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "high",
-      "text": "Chime is not a bank and leans on two that are. The Stride agreements reach the end of their first term in November 2025, months after the IPO, and either side can decline to renew without cause.",
-      "evidence": [
-        {
-          "section": "risk_factors",
-          "quote": "the Stride Agreements each have initial 36-month terms ending in November 2025"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "unless either party provides written notice of non-renewal, which can be provided without cause to the other party"
-        }
-      ]
-    },
-    {
-      "kind": "red_flag",
-      "severity": "medium",
-      "text": "Half the money raised is already spoken for. $296.3M of the $599.7M in net proceeds (49%) goes to taxes on employee stock.",
-      "evidence": [
-        {
-          "section": "use_of_proceeds",
-          "quote": "anticipated tax withholding and remittance obligations of $296.3 million"
-        },
-        {
-          "section": "use_of_proceeds",
-          "quote": "will be approximately $599.7 million, based upon the assumed initial public offering price of $25.00 per share"
-        }
-      ],
-      "derived": [
-        {
-          "value": "49%",
-          "expr": "296.3 / 599.7 * 100"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "Chime is under a CFPB consent order from May 2024. It paid a $3.25M penalty and faces extra reporting rules for five years.",
-      "evidence": [
-        {
-          "section": "risk_factors",
-          "quote": "in May 2024, we entered into a Consent Order with the CFPB"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "to pay a $3.25 million penalty to the CFPB"
-        },
-        {
-          "section": "risk_factors",
-          "quote": "imposes certain compliance, regulatory reporting, and enhanced recordkeeping requirements on us for a period of five years"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "The two co-founders keep control. They will hold 66.0% of the votes through Class B shares that carry 20 votes each.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "will hold approximately 34.7% of the voting power of our outstanding capital stock and Ryan King"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "will hold approximately 31.3% of the voting power of our outstanding capital stock"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Shares of our Class B common stock are entitled to 20 votes per share"
-        }
-      ],
-      "derived": [
-        {
-          "value": "66.0%",
-          "expr": "34.7 + 31.3"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "medium",
-      "text": "More shares are coming. 33.6M options at an average price of $8.63 and 25.3M unvested RSUs equal 16% of the shares outstanding after the offering.",
-      "evidence": [
-        {
-          "section": "prospectus_summary",
-          "quote": "33,649,122 shares of our Class A common stock issuable upon the exercise of options"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "with a weighted-average exercise price of $8.63 per share"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "25,329,321 shares of our Class A common stock subject to RSUs outstanding"
-        },
-        {
-          "section": "prospectus_summary",
-          "quote": "Class A, Class B, and Class C common stock to be outstanding after this offering | 364,421,538 shares"
-        }
-      ],
-      "derived": [
-        {
-          "value": "16%",
-          "expr": "(33649122 + 25329321) / 364421538 * 100"
-        }
-      ]
-    },
-    {
-      "kind": "risk",
-      "severity": "low",
-      "text": "Discount the $86B market size. It assumes all 196 million Americans earning up to $100,000 would spend like Chime's most engaged members.",
-      "evidence": [
-        {
-          "section": "business",
-          "quote": "We estimate our SAM to be an $86 billion annual revenue opportunity"
-        },
-        {
-          "section": "business",
-          "quote": "multiplying the ARPAM generated among our highly engaged members of $442 by the 196 million Americans earning up to $100,000 annually"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "high",
-      "text": "Growth is holding at scale. Revenue rose 31% to $1.67B in 2024 and another 32% in Q1 2025.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Total revenue | $1,278,455 | $1,673,269 | $394,814 | 31%"
-        },
-        {
-          "section": "mdna",
-          "quote": "Total revenue | $391,972 | $518,744 | $126,772 | 32%"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "high",
-      "text": "Chime is close to steady profit. The net loss shrank from $470.3M in 2022 to $25.3M in 2024. Q1 2025 earned $12.9M, though that is below the $15.9M of a year earlier.",
-      "evidence": [
-        {
-          "section": "mdna",
-          "quote": "Net income (loss) | $(470,254) | $(203,202) | $(25,344) | $15,903 | $12,939"
-        }
-      ]
-    },
-    {
-      "kind": "strength",
-      "severity": "medium",
-      "text": "Members use it as a main account. 67% of 8.6M active members count as primary relationships, but the bar is only 15 card purchases a month or one $200 direct deposit.",
-      "evidence": [
-        {
-          "section": "business",
-          "quote": "trusted relationships with 8.6 million Active Members, with 67% of them relying on Chime to serve as their primary financial relationship"
-        },
-        {
-          "section": "business",
-          "quote": "a member who made 15 or more purchases using their Chime-branded debit or credit cards in the past calendar month or who had at least one qualifying direct deposit of $200 or more"
-        }
-      ]
+     "section": "mdna",
+     "quote": "increased $73.1 million, or 203%, year over year. The increase was driven by the full launch of MyPay, which contributed $54.2 million"
     }
-  ],
-  "valuation": {
-    "method": "Peer price to sales, 25th to 75th percentile, times revenue for the twelve months to March 2025.",
-    "inputs": {
-      "revenue_2024": {
-        "value": "$1,673.269 million",
-        "section": "mdna",
-        "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
-      },
-      "revenue_q1_2025": {
-        "value": "$518.744 million",
-        "section": "mdna",
-        "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
-      },
-      "revenue_q1_2024": {
-        "value": "$391.972 million",
-        "section": "mdna",
-        "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
-      },
-      "shares": {
-        "value": "364,421,538",
-        "section": "prospectus_summary",
-        "quote": "Class A, Class B, and Class C common stock to be outstanding after this offering | 364,421,538 shares"
-      },
-      "price": {
-        "value": "$25.00",
-        "section": "use_of_proceeds",
-        "quote": "the assumed initial public offering price of $25.00 per share"
-      },
-      "ps_low": {
-        "comps": {
-          "metric": "price_to_sales",
-          "stat": "p25"
-        }
-      },
-      "ps_high": {
-        "comps": {
-          "metric": "price_to_sales",
-          "stat": "p75"
-        }
-      }
-    },
-    "low": "(revenue_2024 + revenue_q1_2025 - revenue_q1_2024) * ps_low",
-    "high": "(revenue_2024 + revenue_q1_2025 - revenue_q1_2024) * ps_high",
-    "references": {
-      "offering_implied_value": "shares * price"
+   ],
+   "derived": [
+    {
+     "value": "74%",
+     "expr": "54.2 / 73.1 * 100"
     }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Those losses already hit margin. Transaction margin fell from 79% to 67% in a year, and Chime expects it to stay flat or fall further.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Transaction margin | 66% | 71% | 74% | 79% | 67%"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "we expect that transaction margin will remain flat or decrease further in the near term compared to the first quarter of 2025"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "More than half of revenue rests on one rule. Debit card fees were 55% of 2024 revenue, and today's rates depend on partner banks staying under a $10 billion size limit.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Interchange-based fees from debit card transactions represented 63%, 61%, 55%, and 52% of revenue and debit card transactions represented 86%, 85%, 84%, and 84% of Purchase Volume in 2022, 2023, 2024, and the first quarter of 2025"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "exempt issuing banks that, together with their affiliates, have assets less than $10 billion from the limitations on the amount of debit card interchange fees"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "high",
+   "text": "Chime is not a bank and leans on two that are. The contracts renew each year by default, but either bank can leave at the end of a term without cause, or sooner for cause. Stride's first term ends in November 2025 and needs 180 days' notice. Bancorp's ends in July 2028 and needs 365.",
+   "evidence": [
+    {
+     "section": "risk_factors",
+     "quote": "The Bancorp MSA has an initial 60-month term ending in July 2028, while the Stride Agreements each have initial 36-month terms ending in November 2025"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "Our bank partner agreements automatically renew for successive one-year periods unless either party provides written notice of non-renewal, which can be provided without cause to the other party"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "at least 365 days, in the case of the Bancorp MSA, and at least 180 days, in the case of the Stride Agreements, prior to the end of any such term, or unless earlier terminated for cause"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "medium",
+   "text": "Half the money Chime raises is already spoken for. $296.3M of the $599.7M in net proceeds (49%) goes to taxes on employee stock.",
+   "evidence": [
+    {
+     "section": "use_of_proceeds",
+     "quote": "anticipated tax withholding and remittance obligations of $296.3 million"
+    },
+    {
+     "section": "use_of_proceeds",
+     "quote": "will be approximately $599.7 million, based upon the assumed initial public offering price of $25.00 per share"
+    }
+   ],
+   "derived": [
+    {
+     "value": "49%",
+     "expr": "296.3 / 599.7 * 100"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "Chime is under a CFPB consent order from May 2024. It agreed to pay a $3.25M penalty plus $1.3M to former members, and it faces extra compliance and reporting rules for five years.",
+   "evidence": [
+    {
+     "section": "risk_factors",
+     "quote": "in May 2024, we entered into a Consent Order with the CFPB"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "to pay a $3.25 million penalty to the CFPB and a total of $1.3 million in redress to a subset of former members"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "imposes certain compliance, regulatory reporting, and enhanced recordkeeping requirements on us for a period of five years"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "The two co-founders will hold 66.0% of the votes between them, through Class B shares that carry 20 votes each. They have no agreement to vote together.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "will hold approximately 34.7% of the voting power of our outstanding capital stock and Ryan King"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "will hold approximately 31.3% of the voting power of our outstanding capital stock"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Shares of our Class B common stock are entitled to 20 votes per share"
+    },
+    {
+     "section": "risk_factors",
+     "quote": "our Co-Founders have not entered into a voting agreement or otherwise agreed to act together for the purpose of voting shares of our common stock"
+    }
+   ],
+   "derived": [
+    {
+     "value": "66.0%",
+     "expr": "34.7 + 31.3"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "medium",
+   "text": "More shares are coming. 33.6M options at an average price of $8.63 and 32.5M unvested RSUs equal 18% of the shares outstanding after the offering. The RSUs include 6.4M for the two co-founders, 4.8M tied to financial targets and 1.6M tied to stock price targets.",
+   "evidence": [
+    {
+     "section": "prospectus_summary",
+     "quote": "33,649,122 shares of our Class A common stock issuable upon the exercise of options"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "with a weighted-average exercise price of $8.63 per share"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "25,329,321 shares of our Class A common stock subject to RSUs outstanding"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "Class A, Class B, and Class C common stock to be outstanding after this offering | 364,421,538 shares"
+    },
+    {
+     "section": "prospectus_summary",
+     "quote": "7,213,334 shares of our Class A common stock subject to RSUs granted after March 31, 2025, including an aggregate of 6,400,000 shares subject to RSUs granted to Messrs. Britt and King"
+    },
+    {
+     "section": "financial_statements",
+     "quote": "a total of 4,800,000 PSUs with performance conditions relating to achievement of certain financial performance goals and (ii) a total of 1,600,000 PSUs with market-based performance conditions relating to achievement of certain stock price hurdles"
+    }
+   ],
+   "derived": [
+    {
+     "value": "32.5M",
+     "expr": "25329321 + 7213334"
+    },
+    {
+     "value": "18%",
+     "expr": "(33649122 + 25329321 + 7213334) / 364421538 * 100"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "low",
+   "text": "Discount the $86B market size. It assumes each of the 196 million Americans earning up to $100,000 would bring in as much revenue as Chime's most engaged members, who are 12% of its base.",
+   "evidence": [
+    {
+     "section": "business",
+     "quote": "We estimate our SAM to be an $86 billion annual revenue opportunity"
+    },
+    {
+     "section": "business",
+     "quote": "multiplying the ARPAM generated among our highly engaged members of $442 by the 196 million Americans earning up to $100,000 annually"
+    },
+    {
+     "section": "business",
+     "quote": "These highly engaged members represented 12% of our Active Member base as of March 31, 2025"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "medium",
+   "text": "Growth is holding, with help from MyPay. Revenue rose 31% to $1.67B in 2024 and 32% in Q1 2025, but MyPay was $56.7M of the $126.8M increase in the quarter. Payments revenue growth slowed from 25% in 2024 to 18%.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Total revenue | $1,278,455 | $1,673,269 | $394,814 | 31%"
+    },
+    {
+     "section": "mdna",
+     "quote": "Total revenue | $391,972 | $518,744 | $126,772 | 32%"
+    },
+    {
+     "section": "mdna",
+     "quote": "The increase was primarily driven by a $56.7 million increase from the full launch of MyPay in July 2024"
+    },
+    {
+     "section": "mdna",
+     "quote": "Payments revenue | $1,021,158 | $1,276,601 | $255,443 | 25%"
+    },
+    {
+     "section": "mdna",
+     "quote": "Payments revenue | $317,312 | $375,312 | $58,000 | 18%"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "medium",
+   "text": "Losses have shrunk, but profit isn't steady yet. The net loss fell from $470.3M in 2022 to $25.3M in 2024. Q1 2025 earned $12.9M, after losses of $22.0M and $19.6M in the two quarters before it.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Net income (loss) | $(470,254) | $(203,202) | $(25,344) | $15,903 | $12,939"
+    },
+    {
+     "section": "mdna",
+     "quote": "Net income (loss) | $(127,892) | $(130,431) | $(109,509) | $(102,422) | $(52,359) | $(48,758) | $(68,546) | $(33,539) | $15,903 | $385 | $(22,026) | $(19,606) | $12,939"
+    }
+   ]
+  },
+  {
+   "kind": "strength",
+   "severity": "medium",
+   "text": "Members use it as a main account. 67% of 8.6M active members count as primary relationships, but the bar is only 15 card purchases or one $200 direct deposit in the past month.",
+   "evidence": [
+    {
+     "section": "business",
+     "quote": "trusted relationships with 8.6 million Active Members, with 67% of them relying on Chime to serve as their primary financial relationship"
+    },
+    {
+     "section": "business",
+     "quote": "a member who made 15 or more purchases using their Chime-branded debit or credit cards in the past calendar month or who had at least one qualifying direct deposit of $200 or more through Chime in the past calendar month"
+    }
+   ]
+  },
+  {
+   "kind": "red_flag",
+   "severity": "high",
+   "text": "Expect a big loss in the IPO quarter. If the offering had closed on March 31, 2025, Chime would have booked $797.0M of stock expense for RSUs at once. The charge isn't cash, but it dwarfs the $12.9M Chime earned in all of Q1 2025.",
+   "evidence": [
+    {
+     "section": "risk_factors",
+     "quote": "If this offering had been completed on March 31, 2025, we would have recorded $797.0 million of cumulative stock-based compensation expense related to the RSUs"
+    },
+    {
+     "section": "capitalization",
+     "quote": "an increase to additional paid-in capital and accumulated deficit related to stock-based compensation expense of $797.0 million associated with the RSU Settlement"
+    },
+    {
+     "section": "mdna",
+     "quote": "Net income (loss) | $(470,254) | $(203,202) | $(25,344) | $15,903 | $12,939"
+    }
+   ]
+  },
+  {
+   "kind": "risk",
+   "severity": "low",
+   "text": "Cash flow swings with timing. Operations used $25.8M in Q1 2025, partly on annual bonuses and vendor payments. A year earlier they brought in $72.2M, helped by upfront card network payments. All of 2024 brought in $64.1M.",
+   "evidence": [
+    {
+     "section": "mdna",
+     "quote": "Cash used in operating activities was $25.8 million for the three months ended March 31, 2025"
+    },
+    {
+     "section": "mdna",
+     "quote": "a decrease in accrued and other liabilities of $74.0 million attributable to the payment of the annual bonus, realized losses on accrued transaction disputes, and the timing of vendor invoices"
+    },
+    {
+     "section": "mdna",
+     "quote": "Cash provided by operating activities was $72.2 million for the three months ended March 31, 2024"
+    },
+    {
+     "section": "mdna",
+     "quote": "largely due to upfront incentives received from card networks in the first quarter of 2024"
+    },
+    {
+     "section": "mdna",
+     "quote": "Cash provided by operating activities was $64.1 million for the year ended December 31, 2024"
+    }
+   ]
   }
+ ],
+ "valuation": {
+  "method": "Peer price to sales, 25th to 75th percentile, times revenue for the twelve months to March 2025. The peers are SoFi, Robinhood, Nu, Affirm, Block and Dave. The offering value uses the midpoint price the filing assumes and counts outstanding shares only, not options or unvested RSUs. The multiples are from well after the IPO, so this isn't what Chime was worth on its IPO date, and the revenue is too old to say what it's worth now.",
+  "inputs": {
+   "revenue_2024": {
+    "value": "$1,673.269 million",
+    "section": "mdna",
+    "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
+   },
+   "revenue_q1_2025": {
+    "value": "$518.744 million",
+    "section": "mdna",
+    "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
+   },
+   "revenue_q1_2024": {
+    "value": "$391.972 million",
+    "section": "mdna",
+    "quote": "Revenue | $1,008,838 | $1,278,455 | $1,673,269 | $391,972 | $518,744"
+   },
+   "shares": {
+    "value": "364,421,538",
+    "section": "prospectus_summary",
+    "quote": "Class A, Class B, and Class C common stock to be outstanding after this offering | 364,421,538 shares"
+   },
+   "price": {
+    "value": "$25.00",
+    "section": "use_of_proceeds",
+    "quote": "the assumed initial public offering price of $25.00 per share"
+   },
+   "ps_low": {
+    "comps": {
+     "metric": "price_to_sales",
+     "stat": "p25"
+    }
+   },
+   "ps_high": {
+    "comps": {
+     "metric": "price_to_sales",
+     "stat": "p75"
+    }
+   },
+   "ps_mid": {
+    "comps": {
+     "metric": "price_to_sales",
+     "stat": "median"
+    }
+   }
+  },
+  "low": "(revenue_2024 + revenue_q1_2025 - revenue_q1_2024) * ps_low",
+  "high": "(revenue_2024 + revenue_q1_2025 - revenue_q1_2024) * ps_high",
+  "references": {
+   "peer_median_value": "(revenue_2024 + revenue_q1_2025 - revenue_q1_2024) * ps_mid",
+   "offering_implied_value": "shares * price"
+  }
+ }
 }

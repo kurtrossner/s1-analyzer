@@ -45,9 +45,27 @@ def fetch_comps(tickers: list[str]) -> dict:
 
 def load_comps(path: Path | str) -> dict:
     comps = json.loads(Path(path).read_text())
-    if not isinstance(comps.get("peers"), dict) or not comps.get("as_of"):
-        raise ValueError(f"{path} is not a comps snapshot (run.py comps writes one)")
+    check_comps(comps)
     return comps
+
+
+def check_comps(comps: dict) -> None:
+    """Raise ValueError unless this is a dated, sourced snapshot with usable numbers."""
+    if not isinstance(comps, dict) or not isinstance(comps.get("peers"), dict) or not comps.get("as_of"):
+        raise ValueError("not a comps snapshot (run.py comps writes one)")
+    try:
+        datetime.fromisoformat(str(comps["as_of"]))
+    except ValueError:
+        raise ValueError(f"comps as_of {comps['as_of']!r} is not a date") from None
+    if not str(comps.get("source") or "").strip():
+        raise ValueError("comps snapshot needs a source")
+    for sym, row in comps["peers"].items():
+        for metric in METRICS:
+            raw = row.get(metric) if isinstance(row, dict) else "not an object"
+            try:
+                Decimal(raw if raw is not None else 0)
+            except (ArithmeticError, TypeError, ValueError):
+                raise ValueError(f"comps {sym} {metric} {raw!r} is not a number") from None
 
 
 def peer_values(comps: dict, metric: str) -> dict[str, Decimal]:

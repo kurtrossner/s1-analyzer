@@ -12,30 +12,35 @@ Built for the SDSU IPO Investing team's pre-IPO research.
 
 - The $135 offering price values the company at about $1.77T, or 94.5x its 2025 revenue.
 - Musk will hold 82.4% of the votes, and the bylaws bar class actions.
-- A $20B bridge loan comes due in September 2027.
+- SpaceX has to repay a $20B bridge loan with IPO money within six months, unless it refinances first. The use of proceeds section leaves that out.
 - The brief gives no valuation range because no peer set fits a mix of launch, broadband and AI compute.
 
 **[Chime](examples/s1-brief-chime-financial-inc.md)**, from the S-1/A filed June 2, 2025
 
 - Transaction and risk losses rose 203% in Q1 2025, mostly from the new MyPay pay advance.
-- Payments made up 76% of 2024 revenue, at rates that depend on partner banks staying under a $10 billion size limit.
+- Debit card fees were 55% of 2024 revenue, at rates that depend on partner banks staying under a $10 billion size limit.
+- Going public triggers about $797M of noncash stock expense, so the IPO quarter should show a big loss.
 - About 49% of the net proceeds go to taxes on employee stock.
-- Peer multiples put the equity at $6.94B to $11.79B. The offering price implied $9.11B.
+- Peer multiples from December 2026 put the equity at $6.94B to $11.79B. The offering price implied $9.11B.
 
 The JSON behind each brief is in [`examples/`](examples/).
 
 ## What the code checks
 
-- Each quote has to appear word for word in the section it cites. Only typography and layout differences are forgiven.
-- Each number in a claim has to be in its quotes, allowing for rounding and for tables stated in thousands or millions. If the number is a calculation, the LLM supplies the formula and the code recomputes it from quoted figures.
+- Each quote has to appear word for word in the section it cites, and the brief prints it whole. Only typography and layout differences are forgiven.
+- Each number in a claim has to be in one of its quotes, allowing for rounding and for tables stated in thousands or millions. If the number is a calculation, the LLM supplies the formula and the code recomputes it from quoted figures.
+- Units have to match, so a 36-month contract can't back up "36%" and a $25.00 share price can't back up "$25 million".
 - Each year in a claim has to appear in a section the claim cites.
-- The LLM can't type in a valuation range. It picks the inputs and writes the formula, and the code does the math from quoted filing numbers and a dated file of peer multiples.
+- The LLM can't type a number into a valuation formula. It names the inputs, and each one has to come from a quote in the filing or a dated file of peer multiples. The code does the math.
 
 ## What it doesn't check
 
-- Whether a claim is a fair reading of its quote. A claim that says costs fell can pass with a quote that says they rose, so read the quotes.
-- Numbers written as words, such as "tripled" or "two banks".
-- Whether the peer group is a good one. Peer multiples are also current when you save them, so on an older filing they come from a different market. The Chime brief uses December 2026 multiples on a June 2025 filing and says so.
+- Whether a claim is a fair reading of its quote. A claim can call a loss a profit, or use the wrong column or quarter, and still pass.
+- Whether another part of the filing changes the picture. An earlier Chime brief said 76% of revenue depended on that $10 billion limit. The 76% was right, but the limit only covers debit cards, which were 55%. Reading the filing again caught it, and the code didn't.
+- Numbers written as words, such as "tripled" or "two banks". The code finds numbers by pattern, so odd phrasing can still get past it.
+- Whether a formula or a peer group makes sense. Peer multiples are also current when you save them, so on an older filing they come from a different market. The Chime brief uses December 2026 multiples on a June 2025 filing and says so.
+
+So read the quotes before you rely on a claim.
 
 Every brief ends with how much of the filing's text the LLM was given. For both examples it was 93%.
 
@@ -76,7 +81,7 @@ To analyze another company, run `dump` with its ticker, or its CIK if it hasn't 
 
 ## Tests
 
-`test_analyzer.py` runs 84 checks. Of those, 78 run offline and include invented quotes, altered numbers and bad formulas that the code has to reject. The other 6 pull Roblox, Klarna and Airbnb filings from EDGAR.
+`test_analyzer.py` runs 154 checks. Of those, 148 run offline and include invented quotes, altered numbers and bad formulas that the code has to reject. The other 6 pull Roblox, Klarna and Airbnb filings from EDGAR.
 
 This is a student research tool, and nothing here is investment advice.
 
